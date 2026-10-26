@@ -1,54 +1,118 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "autoupdate": true,
+  "agents": {
+    "build": {
+      "disabled": true
+    },
+    "plan": {
+      "disabled": true
+    },
+    "explore": {
+      "disabled": true
+    },
+    "general": {
+      "disabled": true
+    }
+  },
   "default_agent": "phardev",
+  "lsp": true,
   "mcp": {
-    "context7": {
-      "type": "remote",
-      "url": "https://mcp.context7.com/mcp",
-      "enabled": true
-    },
-    "engram": {
-      "type": "local",
-      "enabled": true,
-      "command": [
-        "/home/linuxbrew/.linuxbrew/Cellar/engram/1.16.3/bin/engram",
-        "mcp",
-        "--tools=agent"
-      ]
-    },
-    "notion": {
-      "type": "remote",
-      "url": "https://mcp.notion.com/mcp",
-      "oauth": {
-        "redirectUri": "https://oc.phardev.site/mcp/oauth/callback?server=notion&directory=%2Fhome%2Fubuntu%2Fworkspace%2Fpersonal%2Fsystem"
+    "servers": {
+      "context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp"
       },
-      "enabled": true
+      "engram": {
+        "type": "local",
+        "command": [
+          "/home/linuxbrew/.linuxbrew/bin/engram",
+          "mcp",
+          "--tools=agent"
+        ]
+      }
     }
   },
-  "permission": {
-    "bash": {
-      "*": "allow",
-      "git commit *": "allow",
-      "git push *": "ask",
-      "git push": "ask",
-      "git push --force *": "ask",
-      "git rebase *": "ask",
-      "git reset --hard *": "ask"
+  "permissions": [
+    {
+      "action": "shell",
+      "resource": "*",
+      "effect": "allow"
     },
-    "read": {
-      "*": "allow",
-      "*.env": "deny",
-      "*.env.*": "deny",
-      "**/.env": "deny",
-      "**/.env.*": "deny",
-      "**/secrets/**": "deny",
-      "**/credentials.json": "deny"
+    {
+      "action": "shell",
+      "resource": "git commit *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git push *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git push --force *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git rebase *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git reset --hard *",
+      "effect": "ask"
+    },
+    {
+      "action": "read",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "read",
+      "resource": "*.env",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*.env.*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "**/.env",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "**/.env.*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "**/secrets/**",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "**/credentials.json",
+      "effect": "deny"
     }
-  },
+  ],
+  "plugins": [
+    "oh-my-opencode-slim"
+  ],
+  "update": "auto",
   "watcher": {
-    "ignore": ["node_modules/**", "dist/**", ".git/**"]
-  },
-  "agent": {}
+    "ignore": [
+      "node_modules/**",
+      "dist/**",
+      ".git/**"
+    ]
+  }
 }
-
