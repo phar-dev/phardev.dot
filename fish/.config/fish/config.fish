@@ -112,6 +112,9 @@ if not string match -q -- $PNPM_HOME $PATH
 end
 # pnpm end
 
+# Bun
+fish_add_path "$HOME/.bun/bin"
+
 # opencode
 fish_add_path /home/test/.opencode/bin
 # set -gx PATH (go env GOPATH)/bin $PATH
