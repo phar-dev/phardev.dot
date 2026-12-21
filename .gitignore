@@ -1,7 +1,9 @@
 .env
 .env.*
+!.env.example
 fish/.config/fish/fish_variables
-nvim/.config/nvim/lazy-lock.json
 *.lock
-graphify-out/
 *.openchamber.backup
+*.write-lock/
+*.bak*
+tmux/.tmux/plugins/

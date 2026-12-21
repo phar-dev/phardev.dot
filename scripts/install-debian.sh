@@ -309,6 +309,7 @@ main() {
   install_additional_tools
   install_rust
   stow_dotfiles
+  install_tmux_plugins
   set_default_shell
   
   # Secondary stow pass with verbose output

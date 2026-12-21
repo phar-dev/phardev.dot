@@ -51,9 +51,11 @@ load_module "$FISH_FUNCTIONS_DIR/completions.fish"
 #-----------------------------------------
 # HOMEBREW
 #-----------------------------------------
-set -g BREW_BIN "/home/linuxbrew/.linuxbrew/bin"
-if test -f "$BREW_BIN/brew"
-    eval ($BREW_BIN/brew shellenv)
+for brew_bin in /home/linuxbrew/.linuxbrew/bin "$HOME/.linuxbrew/bin"
+    if test -x "$brew_bin/brew"
+        eval ($brew_bin/brew shellenv)
+        break
+    end
 end
 
 # Cargar configuraciones de herramientas
@@ -70,20 +72,21 @@ load_module "$FISH_FUNCTIONS_DIR/bindings.fish"
 # HERRAMIENTAS EXTERNAS
 #-----------------------------------------
 # Atuin
-set -Ux fish_user_paths $HOME/.atuin/bin $fish_user_paths
-
-atuin init fish | source
+if command -q atuin
+    append_path "$HOME/.atuin/bin"
+    atuin init fish | source
+end
 
 # OpenCode
-set -gx PATH /home/$USER/.opencode/bin $PATH
+append_path "$HOME/.opencode/bin"
 set -gx EDITOR "nvim"
 
 #Nodejs - fnm (Fast Node Manager)
 # Agregar fnm al PATH primero
 set -gx FNM_DIR "$HOME/.local/share/fnm"
 if test -d "$FNM_DIR"
-    set -gx PATH "$FNM_DIR" $PATH
-    if command -v fnm >/dev/null
+    append_path "$FNM_DIR"
+    if command -q fnm
         fnm env | source
     end
 end
@@ -101,23 +104,13 @@ end
 #     tmux attach-session 2>/dev/null || tmux new-session -s default
 # end
 
-# opencode
-fish_add_path /home/phardev/.opencode/bin
 # caelestia scheme set -n dynamic
 
 # pnpm
-set -gx PNPM_HOME "/home/$USER/.local/share/pnpm"
-if not string match -q -- $PNPM_HOME $PATH
-    set -gx PATH "$PNPM_HOME" $PATH
-end
+set -gx PNPM_HOME "$HOME/.local/share/pnpm"
+append_path "$PNPM_HOME"
 # pnpm end
 
 # Bun
-fish_add_path "$HOME/.bun/bin"
-
-# opencode
-fish_add_path /home/test/.opencode/bin
+append_path "$HOME/.bun/bin"
 # set -gx PATH (go env GOPATH)/bin $PATH
-
-# Auto-Warpify
-status --is-interactive; and printf 'P$f{"hook": "SourcedRcFileForWarp", "value": { "shell": "fish", "uname": "Linux" }}œ' 

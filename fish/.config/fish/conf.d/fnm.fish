@@ -1,7 +1,8 @@
-
 # fnm
-set FNM_PATH "/home/$USER/.fnm"
-if [ -d "$FNM_PATH" ]
-    set PATH "$FNM_PATH" $PATH
-    fnm env | source
+set -l fnm_dir "$HOME/.local/share/fnm"
+if test -d "$fnm_dir"
+    fish_add_path "$fnm_dir"
+    if command -q fnm
+        fnm env | source
+    end
 end

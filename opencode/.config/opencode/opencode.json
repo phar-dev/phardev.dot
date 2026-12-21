@@ -14,7 +14,6 @@
       "disabled": true
     }
   },
-  "default_agent": "phardev",
   "lsp": true,
   "mcp": {
     "servers": {
@@ -25,10 +24,49 @@
       "engram": {
         "type": "local",
         "command": [
-          "/home/linuxbrew/.linuxbrew/bin/engram",
+          "engram",
           "mcp",
           "--tools=agent"
-        ]
+        ],
+        "environment": {
+          "ENGRAM_CLOUD_SERVER": "https://engram.phardev.site",
+          "ENGRAM_CLOUD_TOKEN": "{env:ENGRAM_CLOUD_TOKEN}",
+          "ENGRAM_CLOUD_AUTOSYNC": "1"
+        }
+      },
+      "notion": {
+        "type": "remote",
+        "url": "https://mcp.notion.com/mcp",
+        "disabled": false,
+        "oauth": {
+          "callback_port": 35643,
+          "redirect_uri": "https://oc.phardev.site/api/mcp/oauth/notion/callback"
+        }
+      },
+      "cloudflare": {
+        "type": "remote",
+        "url": "https://mcp.cloudflare.com/mcp",
+        "disabled": false,
+        "oauth": {
+          "callback_port": 40519,
+          "redirect_uri": "https://oc.phardev.site/api/mcp/oauth/cloudflare/callback"
+        }
+      },
+      "oracle-oci": {
+        "type": "local",
+        "command": [
+          "uvx",
+          "oracle.oci-cloud-mcp-server@latest"
+        ],
+        "environment": {
+          "OCI_MCP_AUTH_TYPE": "instance_principal",
+          "OCI_REGION": "mx-queretaro-1",
+          "FASTMCP_LOG_LEVEL": "ERROR"
+        },
+        "disabled": false,
+        "timeout": {
+          "startup": 30000
+        }
       }
     }
   },
@@ -114,5 +152,16 @@
       "dist/**",
       ".git/**"
     ]
+  },
+  "disabled_providers": [
+    "groq",
+    "nvidia"
+  ],
+  "websearch": {
+    "provider": "firecrawl"
+  },
+  "experimental": {
+    "mcp_skills": true,
+    "mcp_apps": true
   }
 }

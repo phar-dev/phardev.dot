@@ -408,14 +408,15 @@ echo "Validation complete"
 
 | Skill | Description | Documentation |
 |-------|-------------|---------------|
-| `safe-refactor` | Performs safe code refactoring with comprehensive safety measures | [SKILL.md](opencode/.config/opencode/skills/safe-refactor/SKILL.md) |
-| `command-creator` | Creates new opencode command files with proper structure | [SKILL.md](opencode/.config/opencode/skills/command-creator/SKILL.md) |
-| `git-master` | Advanced git operations and version control management | [SKILL.md](opencode/.config/opencode/skills/git-master/SKILL.md) |
-| `react-19` | React 19 patterns with React Compiler | [SKILL.md](opencode/.config/opencode/skills/react-19/SKILL.md) |
-| `shadcn` | Manages shadcn/ui components installation and usage | [SKILL.md](opencode/.config/opencode/skills/shadcn/SKILL.md) |
-| `skill-creator` | Creates new AI agent skills following the Agent Skills spec | [SKILL.md](opencode/.config/opencode/skills/skill-creator/SKILL.md) |
-| `tailwind` | Tailwind CSS patterns and best practices | [SKILL.md](opencode/.config/opencode/skills/tailwind/SKILL.md) |
-| `typescript` | TypeScript strict patterns and best practices | [SKILL.md](opencode/.config/opencode/skills/typescript/SKILL.md) |
+| `cloudflare` | Cloudflare products, architecture, and platform guidance | [SKILL.md](opencode/.config/opencode/skills/cloudflare/SKILL.md) |
+| `notion-knowledge-capture` | Capture conversations and decisions into Notion pages | [SKILL.md](opencode/.config/opencode/skills/notion-knowledge-capture/SKILL.md) |
+| `notion-meeting-intelligence` | Prepare meetings with Notion context and agendas | [SKILL.md](opencode/.config/opencode/skills/notion-meeting-intelligence/SKILL.md) |
+| `notion-research-documentation` | Research across Notion and synthesize documentation | [SKILL.md](opencode/.config/opencode/skills/notion-research-documentation/SKILL.md) |
+| `notion-spec-to-implementation` | Turn Notion specs into implementation plans and tasks | [SKILL.md](opencode/.config/opencode/skills/notion-spec-to-implementation/SKILL.md) |
+| `workers-best-practices` | Cloudflare Workers best practices for production apps | [SKILL.md](opencode/.config/opencode/skills/workers-best-practices/SKILL.md) |
+| `wrangler` | Wrangler CLI workflows and troubleshooting | [SKILL.md](opencode/.config/opencode/skills/wrangler/SKILL.md) |
+| `git-master` | Advanced git operations and version control | [SKILL.md](agents/.agents/skills/git/git-master/SKILL.md) |
+| `skill-finder` | Find and recommend the most appropriate skill | [SKILL.md](agents/.agents/skills/skill-finder/SKILL.md) |
 
 ## Editor/IDE Configuration
 
@@ -438,5 +439,4 @@ Follow the detected repository style:
 - **Atomic commits**: Separate changes by concern (fish, nvim, tools)
 - **Reference issues**: Include issue numbers when applicable
 
-This ensures AI agents can maintain your dotfiles consistently and safely.</content>
-<parameter name="filePath">/home/test/phardev.dot/AGENTS.md
+This ensures AI agents can maintain your dotfiles consistently and safely.

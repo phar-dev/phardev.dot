@@ -169,43 +169,57 @@ main() {
   script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
   
   # Parsear argumentos PRIMERO (para obtener la rama si se especificó)
-  case "${1:-}" in
-    --arch|-a)
-      distro="arch"
-      info_msg "Forzando instalación para Arch Linux"
-      ;;
-    --debian|-d)
-      distro="debian"
-      info_msg "Forzando instalación para Debian/Ubuntu"
-      ;;
-    --branch|-b)
-      REPO_BRANCH="${2:-master}"
-      export REPO_BRANCH
-      export REPO_URL="https://raw.githubusercontent.com/phar-dev/phardev.dot/refs/heads/${REPO_BRANCH}"
-      info_msg "Usando rama: $REPO_BRANCH"
-      shift
-      ;;
-    --help|-h)
-      show_help
-      exit 0
-      ;;
-    --dry-run|--dryrun)
-      info_msg "Modo dry-run (simulación)"
-      DRY_RUN=true
-      ;;
-    --)
-      # Fin de opciones
-      ;;
-    "")
-      # Sin argumentos, detectar automáticamente
-      distro=$(detect_distro)
-      ;;
-    *)
-      error_msg "Opción desconocida: $1"
-      show_help
-      exit 1
-      ;;
-  esac
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+      --arch|-a)
+        distro="arch"
+        info_msg "Forzando instalación para Arch Linux"
+        shift
+        ;;
+      --debian|-d)
+        distro="debian"
+        info_msg "Forzando instalación para Debian/Ubuntu"
+        shift
+        ;;
+      --branch|-b)
+        if [[ -z "${2:-}" ]]; then
+          error_msg "Falta el nombre de la rama"
+          exit 1
+        fi
+        REPO_BRANCH="$2"
+        REPO_URL="https://raw.githubusercontent.com/phar-dev/phardev.dot/refs/heads/${REPO_BRANCH}"
+        info_msg "Usando rama: $REPO_BRANCH"
+        shift 2
+        ;;
+      --help|-h)
+        show_help
+        exit 0
+        ;;
+      --dry-run|--dryrun)
+        info_msg "Modo dry-run (simulación)"
+        DRY_RUN=true
+        shift
+        ;;
+      --)
+        shift
+        break
+        ;;
+      *)
+        error_msg "Opción desconocida: $1"
+        show_help
+        exit 1
+        ;;
+    esac
+  done
+
+  export BRANCH="$REPO_BRANCH"
+  export REPO_BRANCH
+  export REPO_URL
+
+  # Si no se forzó la distro, detectar automáticamente
+  if [ -z "$distro" ]; then
+    distro=$(detect_distro)
+  fi
   
   # AHORA verificar que scripts/ existe, si no descargarlo
   if [ ! -d "$script_dir/scripts" ]; then

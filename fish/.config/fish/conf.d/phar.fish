@@ -63,7 +63,6 @@ if test -z "$HYPRLAND_CONFIG"
     set -gx HYPRLAND_CONFIG "$XDG_DATA_HOME/hypr/hyprland.conf"
 end
 
-fish_add_path $HOME/.local/bin:$PATH
 
 # Starship prompt (solo si está instalado)
 if type -q starship

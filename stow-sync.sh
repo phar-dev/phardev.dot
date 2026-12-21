@@ -71,7 +71,7 @@ sync_stow() {
 
     info "Processing $dir..."
 
-    local stow_cmd=("stow")
+    local stow_cmd=("stow" "--restow")
     if [[ "$dry_run" == "true" ]]; then
       stow_cmd+=("--no")
     fi

@@ -22,7 +22,7 @@ RESET="\e[0m"
 
 # URLs de herramientas
 REPO_URL="https://github.com/phar-dev/phardev.dot.git"
-REPO_BRANCH="master"
+REPO_BRANCH="${BRANCH:-master}"
 REPO_DIR="phardev.dot"
 ZOXIDE_URL="https://raw.githubusercontent.com/ajeetdsouza/zoxide/main/install.sh"
 ATUIN_URL="https://setup.atuin.sh"
@@ -324,11 +324,13 @@ stow_dotfiles() {
     info_msg "Backup de $agents_dir"
   fi
 
-  # Ejecutar stow
+  # Ejecutar stow (--restow lo hace idempotente)
   for dir in "${stow_dirs[@]}"; do
     if [ -d "$dir" ]; then
       info_msg "Configurando $dir..."
-      stow --verbose --target="$HOME" "$dir" 2>/dev/null || true
+      if ! stow --restow --verbose --target="$HOME" "$dir"; then
+        warn_msg "No se pudo configurar $dir con stow"
+      fi
     fi
   done
 
@@ -337,6 +339,44 @@ stow_dotfiles() {
   fi
 
   success_msg "Dotfiles configurados correctamente"
+}
+
+# =====================================================
+# 🧩 INSTALAR PLUGINS DE TMUX (TPM)
+# =====================================================
+
+install_tmux_plugins() {
+  print_header "🧩 Instalando plugins de tmux"
+
+  if ! is_installed tmux; then
+    warn_msg "tmux no está instalado; saltando plugins"
+    return 0
+  fi
+
+  if [ ! -f "$HOME/.tmux.conf" ]; then
+    warn_msg "No se encontró ~/.tmux.conf; saltando plugins de tmux"
+    return 0
+  fi
+
+  local tpm_dir="$HOME/.tmux/plugins/tpm"
+  if [ ! -d "$tpm_dir/.git" ]; then
+    mkdir -p "$HOME/.tmux/plugins"
+    if ! run_cmd "git clone https://github.com/tmux-plugins/tpm $tpm_dir" false "Error al clonar TPM"; then
+      warn_msg "No se pudieron instalar los plugins de tmux"
+      return 0
+    fi
+  fi
+
+  if [ -x "$tpm_dir/bin/install_plugins" ]; then
+    info_msg "Instalando plugins declarados en ~/.tmux.conf..."
+    if ! "$tpm_dir/bin/install_plugins"; then
+      warn_msg "TPM no pudo instalar todos los plugins"
+    else
+      success_msg "Plugins de tmux instalados"
+    fi
+  else
+    warn_msg "No se encontró el instalador de TPM"
+  fi
 }
 
 # =====================================================
@@ -486,4 +526,4 @@ export -f print_header success_msg info_msg error_msg warn_msg
 export -f is_installed is_interactive package_name run_cmd
 export -f setup_directories clone_dotfiles_repo
 export -f install_zoxide install_atuin install_additional_tools
-export -f stow_dotfiles set_default_shell install_rust
+export -f stow_dotfiles install_tmux_plugins set_default_shell install_rust

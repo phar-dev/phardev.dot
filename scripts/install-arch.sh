@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # =====================================================
-# � ARCH LINUX INSTALLER
+# 🐧 ARCH LINUX INSTALLER
 # Arch Linux, EndeavourOS, Manjaro, ArcoLinux, etc.
 # =====================================================
 
@@ -286,7 +286,7 @@ main() {
   [ "$aur_helper" != "none" ] && info_msg "AUR helper: $aur_helper"
   
   echo
-  print_header "�️ Instalador para Arch Linux"
+  print_header "🐧 Instalador para Arch Linux"
   echo
 
   # Verificar si es root
@@ -308,6 +308,7 @@ main() {
   install_additional_tools
   install_rust
   stow_dotfiles
+  install_tmux_plugins
   set_default_shell
   
   # Secondary stow pass with verbose output
