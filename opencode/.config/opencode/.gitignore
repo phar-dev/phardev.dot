@@ -3,3 +3,4 @@ package.json
 bun.lock
 plugins/
 .env
+service.json
