@@ -1,162 +1,82 @@
 {
   "$schema": "https://unpkg.com/oh-my-opencode-slim@latest/oh-my-opencode-slim.schema.json",
   "preset": "lowcost",
+  "disabled_agents": [],
+  "image_routing": "auto",
   "presets": {
     "lowcost": {
       "orchestrator": {
         "model": "opencode-go/deepseek-v4.1-flash",
-        "variant": "max",
-        "skills": [
-          "*"
-        ],
-        "mcps": [
-          "*",
-          "!context7"
-        ]
+        "variant": "max"
       },
       "oracle": {
         "model": "opencode-go/deepseek-v4.1-flash",
-        "variant": "max",
-        "skills": [
-          "simplify"
-        ],
-        "mcps": []
-      },
-      "librarian": {
-        "model": "opencode-go/glm-5.3-flash",
-        "variant": "high",
-        "skills": [],
-        "mcps": [
-          "context7",
-          "gh_grep"
-        ]
+        "variant": "max"
       },
       "explorer": {
-        "model": "opencode-go/glm-5.3-flash",
-        "variant": "high",
-        "skills": [],
-        "mcps": []
+        "model": "opencode-go/deepseek-v4.1-flash",
+        "variant": "high"
       },
       "designer": {
-        "model": "opencode-go/kimi-k2.7-code",
-        "skills": [],
-        "mcps": []
+        "model": "opencode-go/kimi-k3.2-flash",
+        "variant": "high"
       },
       "fixer": {
         "model": "opencode-go/deepseek-v4.1-flash",
-        "variant": "max",
-        "skills": [],
-        "mcps": []
+        "variant": "max"
       },
       "observer": {
-        "model": "opencode-go/mimo-v2.5",
-        "skills": [],
-        "mcps": []
+        "model": "opencode-go/mimo-v2.6-flash"
       }
     },
     "medium": {
       "orchestrator": {
         "model": "opencode-go/glm-5.3",
-        "variant": "max",
-        "skills": [
-          "*"
-        ],
-        "mcps": [
-          "*",
-          "!context7"
-        ]
+        "variant": "high"
       },
       "oracle": {
-        "model": "opencode-go/deepseek-v4-pro",
-        "variant": "high",
-        "skills": [
-          "simplify"
-        ],
-        "mcps": []
-      },
-      "librarian": {
-        "model": "opencode-go/deepseek-v4.1-flash",
-        "variant": "high",
-        "skills": [],
-        "mcps": [
-          "context7",
-          "gh_grep"
-        ]
+        "model": "opencode-go/glm-5.3",
+        "variant": "max"
       },
       "explorer": {
         "model": "opencode-go/deepseek-v4.1-flash",
-        "variant": "high",
-        "skills": [],
-        "mcps": []
+        "variant": "high"
       },
       "designer": {
-        "model": "opencode-go/kimi-k2.7-code",
-        "skills": [],
-        "mcps": []
+        "model": "opencode-go/kimi-k3.2-flash",
+        "variant": "high"
       },
       "fixer": {
         "model": "opencode-go/glm-5.3",
-        "variant": "high",
-        "skills": [],
-        "mcps": []
+        "variant": "high"
       },
       "observer": {
-        "model": "opencode-go/mimo-v2.6-pro",
-        "skills": [],
-        "mcps": []
+        "model": "opencode-go/mimo-v2.6-flash"
       }
     },
     "expensive": {
       "orchestrator": {
-        "model": "opencode-go/kimi-k3",
-        "variant": "max",
-        "skills": [
-          "*"
-        ],
-        "mcps": [
-          "*",
-          "!context7"
-        ]
+        "model": "opencode-go/glm-5.3",
+        "variant": "max"
       },
       "oracle": {
-        "model": "opencode-go/qwen3.8-max",
-        "variant": "xhigh",
-        "skills": [
-          "simplify"
-        ],
-        "mcps": []
-      },
-      "librarian": {
-        "model": "opencode-go/qwen3.8-flash",
-        "variant": "medium",
-        "skills": [],
-        "mcps": [
-          "context7",
-          "gh_grep"
-        ]
+        "model": "opencode-go/kimi-k3.1-pro",
+        "variant": "max"
       },
       "explorer": {
         "model": "opencode-go/deepseek-v4.1-flash",
-        "variant": "max",
-        "skills": [],
-        "mcps": []
+        "variant": "max"
       },
       "designer": {
-        "model": "opencode-go/kimi-k3",
-        "variant": "max",
-        "skills": [],
-        "mcps": []
+        "model": "opencode-go/kimi-k3.2-flash",
+        "variant": "max"
       },
       "fixer": {
-        "model": "opencode-go/deepseek-v4-pro",
-        "variant": "high",
-        "skills": [],
-        "mcps": []
+        "model": "opencode-go/glm-5.3",
+        "variant": "max"
       },
       "observer": {
-        "model": "opencode-go/mimo-v2.6-pro",
-        "skills": [],
-        "mcps": []
+        "model": "opencode-go/mimo-v2.6-flash"
       }
     }
   },
